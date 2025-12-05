@@ -1,9 +1,4 @@
-(*
-# Sailing
-Methods to interact with the sailing gametab:
-```{figure} ../../images/sailingtab.png
-```
-*)
+
 {$DEFINE WL_SAILING_INCLUDED}
 {$INCLUDE_ONCE WaspLib/osrs.simba}
 
@@ -81,19 +76,10 @@ begin
 end;
 
 type
-(*
-## ERSSailingTab
-```pascal
-ERSSailingTab = enum(FACILITIES, STATS, CREW);
-```
-Enum represinting the available sailing tabs.
-*)
+
   ERSSailingTab = enum(UNKNOWN, FACILITIES, STATS, CREW);
 
-(*
-## TRSSailing
-Main record responsible with handling the Sailing gametab.
-*)
+
   TRSSailing = record
     CombatBox, BoatNameBox, BoatHealthBox, TabTitle: TBox;
     Tabs: TBoxArray;
@@ -121,35 +107,13 @@ begin
   Self.Scrolls[ERSSailingTab.CREW].Setup();
 end;
 
-(*
-## Sailing.IsOpen
-```pascal
-function TRSSailing.IsOpen(): Boolean;
-```
-Returns true/false if the sailing tab is open.
 
-Example:
-```pascal
-WriteLn Sailing.IsOpen();
-```
-*)
 function TRSSailing.IsOpen(): Boolean;
 begin
   Result := Target.HasColor([$1ABD1A, 7, EColorSpace.RGB, [1.247, 0.507, 1.247]], 1, Self.BoatHealthBox);
 end;
 
-(*
-## Sailing.Open
-```pascal
-function TRSSailing.Open(): Boolean;
-```
-Attempts to open the sailing gametab.
 
-Example:
-```pascal
-WriteLn Sailing.Open();
-```
-*)
 function TRSSailing.Open(): Boolean;
 begin
   Result := GameTabs.Open(ERSGameTab.COMBAT);
@@ -161,35 +125,13 @@ begin
 end;
 
 
-(*
-## Sailing.BoatName
-```pascal
-property TRSSailing.BoatName: String;
-```
-Returns the boat name
 
-Example:
-```pascal
-WriteLn Sailing.BoatName;
-```
-*)
 property TRSSailing.BoatName: String;
 begin
   Result := OCR.Recognize(Self.BoatNameBox, RSFonts.BOLD_SHADOW, [RSFonts.ORANGE], 0);
 end;
 
-(*
-## Sailing.BoatHealth
-```pascal
-property TRSSailing.BoatHealth: Integer;
-```
-Returns the boat current health
 
-Example:
-```pascal
-WriteLn Sailing.BoatName;
-```
-*)
 property TRSSailing.BoatHealth: Integer;
 var
   str: String;
@@ -198,18 +140,7 @@ begin
   Result := str.Before('/').ExtractInteger();
 end;
 
-(*
-## Sailing.GetTab
-```pascal
-function TRSSailing.GetTab():  ERSSailingTab;
-```
-Returns the currently active {ref}`ERSSailingTab`.
 
-Example:
-```pascal
-WriteLn Sailing.GetTab();
-```
-*)
 function TRSSailing.GetTab(): ERSSailingTab;
 var
   title: String;
@@ -233,18 +164,7 @@ begin
   end;
 end;
 
-(*
-## Sailing.OpenTab
-```pascal
-function TRSSailing.OpenTab(tab:  ERSSailingTab): Boolean;
-```
-Attempts to open the specified `tab` {ref}`ERSSailingTab`.
 
-Example:
-```pascal
-WriteLn Sailing.OpenTab(ERSSailingTab.CREW);
-```
-*)
 function TRSSailing.OpenTab(tab: ERSSailingTab): Boolean;
 var
   b: TBox;
@@ -261,21 +181,7 @@ begin
 end;
 
 
-(*
-## Sailing.GetFacilitySlots
-```pascal
-function TRSSailing.GetFacilitySlots(): TSailingFacilitySlotArray;
-```
-Returns a {ref}`TSailingFacilitySlotArray` of the facility slots that are
-currently visible.
 
-This will only return those that have their buttons and/or icons fully visible.
-
-Example:
-```pascal
-WriteLn Sailing.GetFacilitySlots();
-```
-*)
 function TRSSailing.GetFacilitySlots(): TSailingFacilitySlotArray;
 var
   tpa: TPointArray;
@@ -299,8 +205,5 @@ begin
 end;
 
 var
-(*
-## Sailing variable
-Global {ref}`TRSSailing` variable.
-*)
+
   Sailing: TRSSailing;
