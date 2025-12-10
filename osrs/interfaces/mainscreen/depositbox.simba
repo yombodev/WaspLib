@@ -1,27 +1,13 @@
-(*
-# DepositBox
-DepositBox interface.
-```{figure} ../../images/deposit_box_interface.png
-```
-*)
+
 
 {$DEFINE WL_DEPOSITBOX_INCLUDED}
 {$INCLUDE_ONCE WaspLib/osrs.simba}
 
 type
-(*
-## ERSDepositButtons
-```pascal
-ERSDepositButtons = enum(WORN, LOOT, INVENTORY);
-```
-Enum representing the 3 main deposit buttons of the {ref}`DepositBox` interface.
-*)
+
   ERSDepositButtons = enum(WORN, LOOT, INVENTORY);
 
-(*
-## TRSDepositBox
-Main record to interact with the {ref}`DepositBox` interface.
-*)
+
   TRSDepositBox = record
     Title: TRSInterfaceTitle;
     ISlots,ESlots: TRSSlotInterface;
@@ -32,19 +18,7 @@ Main record to interact with the {ref}`DepositBox` interface.
     QuantityButtons: array [ERSItemQuantity] of TRSButton;
   end;
 
-(*
-## DepositBox.FindItemBoundaries
-```pascal
-function TRSDepositBox.FindItemBoundaries(): TBoxArray;
-```
-Finds and returns the bounding boxes of items currently visible in the deposit box slots.
-Used internally by the slot interface for item detection.
 
-Example:
-```pascal
-WriteLn DepositBox.FindItemBoundaries();
-```
-*)
 
 function TRSDepositBox.FindItemBoundaries(): TBoxArray;
 var
@@ -73,17 +47,7 @@ begin
   end;
 end;
 
-(*
-## DepositBox.SetupInterface
-```pascal
-procedure TRSDepositBox.SetupInterface;
-```
-Initializes depositbox variables.
 
-```{note}
-This is automatically called on the **DepositBox** variable.
-```
-*)
 procedure TRSDepositBox.SetupInterface();
 var
   i: Integer;
@@ -128,55 +92,20 @@ begin
 end;
 
 
-(*
-## DepositBox.IsOpen
-```pascal
-function TRSDepositBox.IsOpen(): Boolean;
-```
-Returns true if the {ref}`DepositBox` interface is open.
 
-Example:
-```pascal
-WriteLn DepositBox.IsOpen();
-```
-*)
 function TRSDepositBox.IsOpen(): Boolean;
 begin
   Result := (MSInterface.IsOpen(ERSInterfaceType.CLASSIC) and Self.Title.IsTitle('Deposit Box'));
 end;
 
-(*
-## DepositBox.WaitOpen
-```pascal
-function TRSDepositBox.WaitOpen(time: Integer; interval: Integer = -1): Boolean;
-```
-Returns true if the {ref}`DepositBox` is open within `time` milliseconds.
 
-## Example:
-```pascal
-WriteLn DepositBox.WaitOpen();
-```
-*)
 function TRSDepositBox.WaitOpen(time: Integer; interval: Integer = -1): Boolean;
 begin
   if interval < 0 then interval := RandomMode(100, 50, 1500);
   Result := SleepUntil(Self.IsOpen(), interval, time);
 end;
 
-(*
-## DepositBox.Close
-```pascal
-function TRSDepositBox.Close(escape: Boolean): Boolean;
-function TRSDepositBox.Close(escapeProbability: Single = 0): Boolean; overload;
-```
-Closes the depositbox interface.  Depending on `escape` or `escapeProbability the function will
-either click the button or press escape key.
 
-Example:
-```pascal
- WriteLn DepositBox.Close();
-```
-*)
 function TRSDepositBox.Close(escape: Boolean): Boolean;
 begin
   Result := Self.Title.Close(escape);
@@ -241,20 +170,7 @@ begin
   end;
 end;
 
-(*
-## DepositBox.DepositItem
-```pascal
-function TRSDepositBox.DepositItem(item: TRSBankItem; useQuantityButtons: Boolean): Boolean;
-function TRSDepositBox.DepositItem(item: TRSItem; useQuantityButtons: Boolean): Boolean; overload;
-```
-Deposits the specified item into the deposit box.
-If useQuantityButton is False it will use {ref}`ChooseOption`
 
-Example:
-```pascal
-DepositBox.DepositItem('Lobster', True);
-```
-*)
 function TRSDepositBox.DepositItem(item: TRSBankItem; useQuantityButtons: Boolean): Boolean;
 var
   ba: TBoxArray;
@@ -268,20 +184,7 @@ begin
   Result := Self.DepositItem(new TRSBankItem(item), useQuantityButtons);
 end;
 
-(*
-## DepositBox.DepositItemArray
-```pascal
-function TRSDepositBox.DepositItemArray(items: array of TRSBankItem; useQuantityButtons: Boolean): Boolean;
-function TRSDepositBox.DepositItemArray(items: TRSItemArray; useQuantityButtons: Boolean): Boolean; overload;
-```
-Deposits an array of items into the deposit box. Returns `True` if all items were successfully deposited.
-If useQuantityButton is False it will use {ref}`ChooseOption`
 
-Example:
-```pascal
-DepositBox.DepositItemArray(['Lobster', 'Swordfish'], True);
-```
-*)
 
 function TRSDepositBox.DepositItemArray(items: array of TRSBankItem; useQuantityButtons: Boolean): Boolean;
 var
@@ -303,18 +206,7 @@ begin
       Result := False;
 end;
 
-(*
-## DepositBox.DepositInventory
-```pascal
-procedure TRSDepositBox.DepositInventory();
-```
-Clicks the deposit inventory button to deposit all inventory items at once.
 
-Example:
-```pascal
-DepositBox.DepositInventory();
-```
-*)
 
 procedure TRSDepositBox.DepositInventory();
 begin
@@ -322,18 +214,7 @@ begin
     Self.DepositButtons[ERSDepositButtons.INVENTORY].Click;
 end;
 
-(*
-## DepositBox.DepositLootBag
-```pascal
-procedure TRSDepositBox.DepositLootBag();
-```
-Clicks the deposit loot bag button to deposit all items from the looting bag.
 
-Example:
-```pascal
-DepositBox.DepositLootBag();
-```
-*)
 
 procedure TRSDepositBox.DepositLootBag();
 begin
@@ -341,18 +222,7 @@ begin
     Self.DepositButtons[ERSDepositButtons.LOOT].Click;
 end;
 
-(*
-## DepositBox.DepositEquipment
-```pascal
-procedure TRSDepositBox.DepositEquipment();
-```
-Clicks the deposit worn items button to deposit all currently equipped items.
 
-Example:
-```pascal
-DepositBox.DepositEquipment();
-```
-*)
 
 procedure TRSDepositBox.DepositEquipment();
 begin
@@ -361,8 +231,5 @@ begin
 end;
 
 var
-(*
-## DepositBox variable
-Global {ref}`TRSDepositBox` variable.
-*)
+
   DepositBox: TRSDepositBox;
