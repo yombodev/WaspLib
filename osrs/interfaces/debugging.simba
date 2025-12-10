@@ -1,12 +1,4 @@
-(*
-# Interface Debugging
-Methods and utilities to debug interfaces.
-These are disabled by default, to enable them you must define the following
-compiler directive:
-```pascal
-{$DEFINE WL_DEBUG_INTERFACES}
-```
-*)
+
 {$DEFINE WL_INTERFACE_DEBUGGING_INCLUDED}
 {$INCLUDE_ONCE WaspLib/osrs.simba}
 
@@ -235,13 +227,7 @@ begin
   img.DrawBoxArray(Self.Buttons, False);
 end;
 
-(*
-## GoldScreen.Draw
-```pascal
-procedure TRSGoldScreen.Draw(Bmp: TMufasaBitmap);
-```
-Debug‑draws bounds, item slots, and quantity buttons on `Bmp`.
-*)
+
 procedure TRSGoldScreen.Draw();
 var
   btn: TRSButton;
