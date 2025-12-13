@@ -1,21 +1,10 @@
-(*
-# Sailing Minimap
-Methods to interact with the minimap interface while sailing:
-```{figure} ../../images/sailing_minimap.png
-```
-*)
+
 
 {$DEFINE WL_SAILING_MINIMAP_INCLUDED}
 {$INCLUDE_ONCE WaspLib/osrs.simba}
 
 type
-(*
-## ERSBoat enum
-```pascal
-ERSBoat = enum(RAFT, SKIFF, SLOOP);
-```
-Enum representing the types of boat the player can own and use.
-*)
+
   ERSBoat = enum(RAFT, SKIFF, SLOOP);
 
 function TRSMinimap._GetBoat(out black, brown: TPointArray): TPointArray;
@@ -54,24 +43,7 @@ begin
     end;
 end;
 
-(*
-## Minimap.GetBoat
-```pascal
-function TRSMinimap.GetBoat(): TPointArray;
-```
-Returns a `TPointArray` of the player's boat.
 
-Example:
-```pascal
-{$I WaspLib/osrs.simba}
-begin
-  while True do
-    ShowOnTarget(Minimap.GetBoat());
-end.
-```
-```{figure} ../../images/getboat.png
-```
-*)
 function TRSMinimap.GetBoat(): TPointArray;
 var
   black, brown: TPointArray;
@@ -79,21 +51,7 @@ begin
   Result := Self._GetBoat(black, brown);
 end;
 
-(*
-## Minimap.BoatRadians
-```pascal
-property TRSMinimap.BoatRadians: Single;
-```
-Returns a the boat angle as radians.
 
-Example:
-```pascal
-{$I WaspLib/osrs.simba}
-begin
-  WriteLn Minimap.BoatRadians;
-end.
-```
-*)
 property TRSMinimap.BoatRadians: Single;
 var
   boat, black, brown, tpa: TPointArray;
@@ -120,41 +78,13 @@ begin
   Result := Modulo(ArcTan2(Minimap.Center.Y-tip.Y, Minimap.Center.X-tip.X) - HALF_PI, TAU);
 end;
 
-(*
-## Minimap.BoatDegrees
-```pascal
-property TRSMinimap.BoatDegrees: Single;
-```
-Returns a the boat angle as degrees.
 
-Example:
-```pascal
-{$I WaspLib/osrs.simba}
-begin
-  WriteLn Minimap.BoatDegrees;
-end.
-```
-*)
 property TRSMinimap.BoatDegrees: Single;
 begin
   Result := RadToDeg(Self.BoatRadians);
 end;
 
-(*
-## Minimap.BoatType
-```pascal
-property TRSMinimap.BoatType: ERSBoat;
-```
-Returns a the boat {ref}`ERSBoat` type.
 
-Example:
-```pascal
-{$I WaspLib/osrs.simba}
-begin
-  WriteLn Minimap.BoatType;
-end.
-```
-*)
 property TRSMinimap.BoatType: ERSBoat;
 var
   tpa: TPointArray;

@@ -1,15 +1,9 @@
-(*
-# Assets
-Responsible for managing assets that WaspLib requires to run.
-*)
+
 {$DEFINE WL_ASSETS_INCLUDED}
 {$INCLUDE_ONCE WaspLib/utils.simba}
 
 type
-(*
-## TWLAssets
-Record for managing WaspLib asset downloads and updates.
-*)
+
   TWLAssets = record
     JSON: TJSONObject;
     Queue: TStringArray;
